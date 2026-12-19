@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nopMoney</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+  <script type="module" src="./js/app.js"></script>
+  <script>
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+  </script>
+</body>
+</html>

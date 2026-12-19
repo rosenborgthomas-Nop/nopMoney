@@ -1,0 +1,25 @@
+# nopMoney — protokoll
+
+Projektets minne för det nya kapitlet. nopEKONOMI i `MSMoneyproject` är vardagsprogrammet och lämnas orört.
+
+## 2026-12-19: Nytt kapitel — moderfilen i Drive
+
+### Beslut
+- Telefonen ska både läsa och skriva.
+- Moderfilen förblir en synlig `Boknamn.json` i Google Drive.
+- Åtkomstvägen byts: Drive som molnfil via Google-inloggning, inte webbläsarens mapphandtag.
+- Först kontrakt, sedan Drive-prov på dator och telefon, sedan tunn app.
+- En skrivväg för båda enheterna. Lokal exportkopia kan komma senare som säkerhetskopia.
+
+### Gjort i den här omgången
+- Lagringskontrakt i `KONTRAKT.md`.
+- Provsida `spike.html` för läs/skriv av samma testfil.
+- Tunn app: öppna/skapa bok, konton, kontoutdrag, transaktion, spara.
+
+### Kvar innan vardagsbyte
+- Google Cloud-projekt, Drive API och OAuth-klient för webb. Authorized origin lokalt: `http://localhost:8765`.
+- Datorn har loggat in, skapat `nopMoney-prov.json` och höjt räknaren till 1.
+- Telefonen kan inte använda `localhost` eller `192.168.1.5`. Google godkänner inte hemmaadresser som OAuth-origin.
+- Drive-provet publiceras på GitHub Pages: `https://rosenborgthomas-nop.github.io/nopMoney/spike.html`
+- Liveprov på telefonen återstår: samma testfil läses och skrivs, och en äldre revision stoppas.
+- Den tunna appen är byggd, men vardagsbyte sker först när liveprovet är godkänt och en kopia av den riktiga boken kan öppnas.

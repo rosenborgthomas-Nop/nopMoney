@@ -1,0 +1,9 @@
+{
+  "name": "nopmoney",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/book-format.test.js",
+    "start": "python -m http.server 8765"
+  }
+}

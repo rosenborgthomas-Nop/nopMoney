@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nopMoney — Drive-prov</title>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Drive-prov</h1>
+        <p class="muted">Samma testfil från dator och telefon. Inte den bok du lever på.</p>
+      </div>
+      <div class="status warn" id="status">Ingen kontakt</div>
+    </div>
+
+    <div class="card stack">
+      <h2>1. Google-klient</h2>
+      <p class="muted">Här ska appens Client ID stå, inte din e-post. Du hämtar det i Google Cloud. Det slutar på <code>.apps.googleusercontent.com</code>. E-posten använder du först när Google öppnar inloggningen. Authorized origin: <code>http://localhost:8765</code> och <code>http://127.0.0.1:8765</code>.</p>
+      <label>Appens Client ID
+        <input id="clientId" autocomplete="off" spellcheck="false" placeholder="xxxxx.apps.googleusercontent.com">
+      </label>
+      <div class="row">
+        <button id="saveClient" type="button">Spara Client ID</button>
+        <button id="login" type="button">Logga in med Google</button>
+      </div>
+      <div id="messages"></div>
+    </div>
+
+    <div class="card stack">
+      <h2>2. Testfilen</h2>
+      <div class="row">
+        <button id="create" type="button">Skapa nopMoney-prov.json</button>
+        <button id="open" class="secondary" type="button">Öppna testfilen</button>
+        <button id="reload" class="secondary" type="button">Läs om från Drive</button>
+      </div>
+      <label>Fil-id om listan inte hittar filen
+        <input id="fileId" autocomplete="off" spellcheck="false" placeholder="Drive-filens id">
+      </label>
+      <div class="row">
+        <button id="openId" class="secondary" type="button">Öppna med fil-id</button>
+      </div>
+      <div class="row">
+        <button id="bump" type="button">Höj räknaren och spara</button>
+        <button id="stale" class="secondary" type="button">Försök spara mot gammal revision</button>
+      </div>
+      <p id="fileMeta" class="muted">Ingen testfil öppen.</p>
+      <pre id="payload" class="muted"></pre>
+    </div>
+
+    <div class="card stack">
+      <h2>3. Checklista</h2>
+      <p class="muted">Bocka av när steget faktiskt gjorts på rätt enhet. Listan sparas bara lokalt.</p>
+      <ul class="checklist" id="checks">
+        <li><input type="checkbox" data-key="pc-read"><span>Datorn läser filen</span></li>
+        <li><input type="checkbox" data-key="phone-read"><span>Telefonen läser samma fil utan filväljare</span></li>
+        <li><input type="checkbox" data-key="phone-write"><span>Telefonen ändrar testräknaren och sparar</span></li>
+        <li><input type="checkbox" data-key="pc-sees"><span>Datorn ser telefonens ändring</span></li>
+        <li><input type="checkbox" data-key="pc-write"><span>Datorn sparar tillbaka</span></li>
+        <li><input type="checkbox" data-key="phone-sees"><span>Telefonen ser datorns ändring</span></li>
+        <li><input type="checkbox" data-key="conflict"><span>Skrivning mot en nyare revision stoppas</span></li>
+      </ul>
+    </div>
+
+    <p class="footer">nopMoney Drive-prov · skalet körs lokalt eller från webben · filen ligger i din Drive</p>
+  </div>
+  <script type="module" src="./js/spike.js"></script>
+</body>
+</html>
