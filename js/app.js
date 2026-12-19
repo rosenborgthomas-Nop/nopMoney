@@ -21,7 +21,7 @@ import {
 } from './drive-store.js';
 import { clearPending, hasPending, readMirror, readPending, saveMirror, markPending } from './mirror.js';
 
-const APP_VERSION = '261219 v03';
+const APP_VERSION = '261219 v04';
 const LAST_FILE_KEY = 'nopmoney_last_file';
 
 const state = {
@@ -184,6 +184,8 @@ function renderLogin(){
         <input id="newName" maxlength="40" placeholder="Till exempel Vår ekonomi">
       </label>
       <button id="createBook" type="button">Skapa bok i Drive</button>
+      <p class="muted">Första provet med riktig bok: välj en kopia, eller originalet bara för läsning. Appen skapar en ny fil i Drive och rör inte originalet.</p>
+      <button id="importCopy" class="secondary" type="button">Läs in bokfil och skapa kopia i Drive</button>
     </div>
     ${state.message ? '<div class="' + state.messageKind + '">' + escapeHtml(state.message) + '</div>' : ''}
     <p class="footer">version ${APP_VERSION} · <a href="./spike.html">Drive-prov</a></p>
@@ -315,6 +317,30 @@ function parseAmount(text){
   return n;
 }
 
+function pickLocalBookFile(){
+  return new Promise((resolve, reject) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.style.position = 'fixed';
+    input.style.left = '0';
+    input.style.top = '0';
+    input.style.opacity = '0';
+    document.body.appendChild(input);
+    const finish = (err, file) => {
+      try{ input.remove(); } catch(e){ /* ignore */ }
+      if(err) reject(err);
+      else resolve(file);
+    };
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      if(!file) finish(Object.assign(new Error('Ingen fil valdes.'), { name: 'AbortError' }));
+      else finish(null, file);
+    });
+    input.click();
+  });
+}
+
 async function onClick(ev){
   const btn = ev.target.closest('button');
   const row = ev.target.closest('tr[data-idx]');
@@ -374,6 +400,21 @@ async function onClick(ev){
       await openDriveBook(created.meta.id);
       state.view = 'start';
       setMessage('okbox', 'Boken skapades i Drive.');
+      render();
+      return;
+    }
+    if(btn.id === 'importCopy'){
+      const file = await pickLocalBookFile();
+      await requestAccessToken(true);
+      const text = await file.text();
+      const parsed = parseBookText(text);
+      const copyName = 'nopMoney-kopia';
+      const payload = bookFilePayload(parsed.book, copyName);
+      const created = await createDriveJson(bookFileName(copyName), JSON.stringify(payload, null, 2));
+      await refreshFileList();
+      await openDriveBook(created.meta.id);
+      state.view = 'start';
+      setMessage('okbox', 'En kopia skapades i Drive. Originalfilen ändrades inte.');
       render();
       return;
     }

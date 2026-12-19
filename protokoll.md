@@ -21,5 +21,6 @@ Projektets minne för det nya kapitlet. nopEKONOMI i `MSMoneyproject` är vardag
 - Datorn har loggat in, skapat `nopMoney-prov.json` och höjt räknaren till 1.
 - Telefonen kan inte använda `localhost` eller `192.168.1.5`. Google godkänner inte hemmaadresser som OAuth-origin.
 - Drive-provet publiceras på GitHub Pages: `https://rosenborgthomas-nop.github.io/nopMoney/spike.html`
-- Liveprov på telefonen återstår: samma testfil läses och skrivs, och en äldre revision stoppas.
+- Drive-provet godkänt 2026-12-19: dator och telefon läser och skriver samma testfil; gammal revision stoppas.
+- Nästa prov: tunn app mot `nopMoney-kopia.json`. Originalboken `nopEKONOMI.json` ska inte skrivas.
 - Den tunna appen är byggd, men vardagsbyte sker först när liveprovet är godkänt och en kopia av den riktiga boken kan öppnas.
