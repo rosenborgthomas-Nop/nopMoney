@@ -1,9 +1,11 @@
-const CACHE_NAME = 'nopMoney-261219-v04';
+const CACHE_NAME = 'nopMoney-261219-v05';
 const ASSETS = [
   './',
   './index.html',
   './spike.html',
+  './nopEKONOMI.html',
   './manifest.json',
+  './nopEKONOMI-manifest.json',
   './css/app.css',
   './js/app.js',
   './js/spike.js',

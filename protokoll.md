@@ -24,3 +24,5 @@ Projektets minne för det nya kapitlet. nopEKONOMI i `MSMoneyproject` är vardag
 - Drive-provet godkänt 2026-12-19: dator och telefon läser och skriver samma testfil; gammal revision stoppas.
 - Nästa prov: tunn app mot `nopMoney-kopia.json`. Originalboken `nopEKONOMI.json` ska inte skrivas.
 - Den tunna appen är byggd, men vardagsbyte sker först när liveprovet är godkänt och en kopia av den riktiga boken kan öppnas.
+- Kopietestet med tunn app godkänt 2026-12-19: dator och telefon läste samma `nopMoney-kopia.json`; telefonen sparade en post som datorn såg.
+- Full variant `nopEKONOMI.html` i nopMoney: samma vyer som MSMoney, men kommunikationen är Drive-inloggning som i den tunna appen. MSMoneyproject är orört. Liveboken `nopEKONOMI.json` ska inte skrivas.

@@ -214,3 +214,23 @@ export async function findFileByName(name){
   const files = await listAppJsonFiles();
   return files.find(f => f.name === name) || null;
 }
+
+export async function renameDriveFile(fileId, name){
+  const url = 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(fileId) + '?fields=' + FILE_FIELDS;
+  const res = await driveFetch(url, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+    body: JSON.stringify({ name: name })
+  });
+  return readJsonResponse(res, 'Kunde inte byta namn på filen i Drive.');
+}
+
+export async function trashDriveFile(fileId){
+  const url = 'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(fileId) + '?fields=' + FILE_FIELDS;
+  const res = await driveFetch(url, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+    body: JSON.stringify({ trashed: true })
+  });
+  return readJsonResponse(res, 'Kunde inte ta bort filen i Drive.');
+}

@@ -14,6 +14,7 @@ python -m http.server 8765
 
 - Drive-prov: [http://localhost:8765/spike.html](http://localhost:8765/spike.html)
 - Tunn app: [http://localhost:8765/index.html](http://localhost:8765/index.html)
+- Full app med Drive-kontakt: [http://localhost:8765/nopEKONOMI.html](http://localhost:8765/nopEKONOMI.html)
 
 Google-inloggning kräver `http://localhost:8765`, inte `file://`.
 
@@ -58,5 +59,6 @@ Om något steg misslyckas stannar kapitlet där.
 | `KONTRAKT.md` | Lagringsregler |
 | `spike.html` | Drive-prov |
 | `index.html` | Tunn app |
+| `nopEKONOMI.html` | Full app från MSMoney, med Drive-kontakt i stället för bokmapp |
 | `js/drive-store.js` | Drive-kontakt, revision, tidsgräns |
 | `js/book-format.js` | Bokformat och oläsbar fil |
