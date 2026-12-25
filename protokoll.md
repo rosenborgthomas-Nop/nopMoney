@@ -26,3 +26,5 @@ Projektets minne för det nya kapitlet. nopEKONOMI i `MSMoneyproject` är vardag
 - Den tunna appen är byggd, men vardagsbyte sker först när liveprovet är godkänt och en kopia av den riktiga boken kan öppnas.
 - Kopietestet med tunn app godkänt 2026-12-19: dator och telefon läste samma `nopMoney-kopia.json`; telefonen sparade en post som datorn såg.
 - Full variant `nopEKONOMI.html` i nopMoney: samma vyer som MSMoney, men kommunikationen är Drive-inloggning som i den tunna appen. MSMoneyproject är orört. Liveboken `nopEKONOMI.json` ska inte skrivas.
+- Full Drive-variant godkänd 2026-12-19: dator och telefon öppnade `nopMoney-kopia`; telefonen sparade en post som datorn såg.
+- Rapport **Årsperioder** rättad 2026-12-25: hela kalenderår 1/1–31/12 från första till sista året (inte bokens första/sista transaktionsdatum).
