@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nopMoney-261225-v02';
+const CACHE_NAME = 'nopMoney-261225-v03';
 const ASSETS = [
   './',
   './index.html',
