@@ -5541,7 +5541,7 @@ window.dispatchEvent(new Event('nopdrive-ready'));
 (function(){
 'use strict';
 
-const APP_VERSION = '261225 v01 Drive';
+const APP_VERSION = '261225 v02 Drive';
 const AGENT_DEBUG_ENABLED = false;
 
 function agentLog(hypothesisId, location, message, data){
@@ -13087,9 +13087,7 @@ function datesForTimePreset(mode){
       const latest = latestBookDateIso(true) || today;
       const y0 = Number(String(earliest).slice(0, 4));
       const y1 = Number(String(latest).slice(0, 4));
-      from = isoFromYmd(y0, 1, 1);
-      to = isoFromYmd(y1, 12, 31);
-      break;
+      return { from: isoFromYmd(y0, 1, 1), to: isoFromYmd(y1, 12, 31) };
     }
     case 'manadsperioder6':
     case 'manadsperioder': {
